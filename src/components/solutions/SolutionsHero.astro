@@ -1,0 +1,51 @@
+---
+import Badge from '../ui/Badge.astro';
+import { BUSINESS_TYPES } from '../../data/solutions';
+---
+
+<section id="soluciones" data-screen-label="Soluciones · Hero">
+  <div class="inner">
+    <p class="eyebrow">Soluciones</p>
+    <h2>Primero tu problema. <span data-accent="fill">Después, el software.</span></h2>
+    <p class="intro">Si alguna de estas frases la has dicho en tu local, SkeiloPOS se hizo para ti.</p>
+    <div class="types">
+      {BUSINESS_TYPES.map((type) => <Badge tone="neutral" pill>{type}</Badge>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 32px) 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  h2 {
+    margin: 0;
+    max-width: 960px;
+    font: 700 clamp(40px, 6vw, 72px) / 1.02 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--fg-1);
+    text-wrap: balance;
+  }
+  h2 span {
+    color: var(--color-primary);
+  }
+  .intro {
+    margin: 0;
+    max-width: 600px;
+    font: 400 18px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+  .types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

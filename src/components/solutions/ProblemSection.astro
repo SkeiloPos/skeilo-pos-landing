@@ -1,0 +1,117 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { Problem } from '../../data/solutions';
+
+interface Props {
+  problem: Problem;
+}
+
+const { problem } = Astro.props;
+---
+
+<section>
+  <div class="grid">
+    <div class="quote">
+      <span class="num">{problem.n}</span>
+      <h3>«{problem.quote}»</h3>
+    </div>
+    <div class="answer">
+      <span class="solution">
+        <Icon name={problem.icon} size={16} />
+        {problem.solution}
+      </span>
+      <p class="lead-text">{problem.lead}</p>
+      <ul>
+        {
+          problem.points.map((point) => (
+            <li>
+              <span class="check" data-accent="list">
+                <Icon name="check" size={16} strokeWidth={2.25} />
+              </span>
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="docs-link" href="/docs">
+        Ver en la documentación<Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: clamp(56px, 8vw, 88px) clamp(20px, 4vw, 32px);
+    border-bottom: 1px solid var(--line);
+  }
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .num {
+    font: 600 15px var(--font-number);
+    color: var(--fg-4);
+  }
+  h3 {
+    margin: 0;
+    font: 700 clamp(28px, 3.6vw, 44px) / 1.1 var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--fg-1);
+    text-wrap: balance;
+  }
+  .answer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .solution {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 12px var(--font-ui);
+    color: var(--color-primary-text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .lead-text {
+    margin: 0;
+    font: 600 clamp(20px, 2vw, 24px) / 1.35 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--fg-1);
+    text-wrap: pretty;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  li {
+    display: flex;
+    gap: 10px;
+    font: 400 16px/1.5 var(--font-ui);
+    color: var(--fg-2);
+  }
+  .check {
+    color: var(--color-primary-text);
+    padding-top: 2px;
+  }
+  .docs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 14px var(--font-ui);
+  }
+</style>
