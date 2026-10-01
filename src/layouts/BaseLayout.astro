@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppButton from '../components/layout/WhatsAppButton.astro';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Tema: se resuelve antes del primer pintado para evitar el parpadeo claro/oscuro -->
+    <script is:inline>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('skeilo-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <!-- Reveal: activa el estado inicial «oculto» antes del primer pintado para que el hero también anime.
+         Si el script de la página no llega a ejecutarse, a los 4 s se desactiva y todo queda visible. -->
+    <script is:inline>
+      document.documentElement.classList.add('rv-on');
+      setTimeout(function () {
+        if (!window.__rvReady) document.documentElement.classList.remove('rv-on');
+      }, 4000);
+    </script>
+
+    <!-- Tipografías del design system: Sora (display) + Figtree (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+
+    <script>
+      import '../scripts/theme';
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>

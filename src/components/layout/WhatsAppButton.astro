@@ -1,0 +1,40 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<a class="whatsapp" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <Icon name="message-circle" size={24} strokeWidth={2} />
+  WhatsApp
+</a>
+
+<style>
+  .whatsapp {
+    position: fixed;
+    right: clamp(16px, 2.5vw, 28px);
+    bottom: clamp(16px, 2.5vw, 28px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    min-width: 56px;
+    padding: 0 20px 0 18px;
+    border-radius: var(--radius-pill);
+    background: #25d366;
+    color: #090d16;
+    box-shadow: var(--shadow-overlay);
+    font: 600 15px var(--font-ui);
+    text-decoration: none;
+    transition:
+      background var(--dur-fast) var(--ease-flow),
+      transform var(--dur-fast) var(--ease-flow);
+  }
+  .whatsapp:hover {
+    background: #1ebe5a;
+    color: #090d16;
+    text-decoration: none;
+  }
+  .whatsapp:active {
+    transform: scale(0.97);
+  }
+</style>

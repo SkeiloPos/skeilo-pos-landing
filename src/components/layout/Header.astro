@@ -1,0 +1,230 @@
+---
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import { NAV_LINKS } from '../../data/site';
+
+// En /docs el enlace activo es fijo; en la home lo calcula el scrollspy (scripts/header.ts)
+const inDocs = Astro.url.pathname.startsWith('/docs');
+const isCurrent = (id: string) => inDocs && id === 'docs';
+---
+
+<header>
+  <div class="progress" data-scroll-progress aria-hidden="true"></div>
+  <div class="bar">
+    <a href="/" class="brand" aria-label="SkeiloPOS, inicio"><Logo height={36} /></a>
+
+    <nav class="main-nav only-wide" aria-label="Principal">
+      {
+        NAV_LINKS.map((l) => (
+          <a href={l.href} data-nav={l.id} aria-current={isCurrent(l.id) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="only-wide"><ThemeToggle size="md" /></div>
+    <div class="only-wide"><Button href="/#contacto">Solicitar demo</Button></div>
+
+    <div class="spacer only-narrow"></div>
+    <div class="only-narrow"><ThemeToggle size="sm" /></div>
+    <div class="only-narrow"><Button size="sm" href="/#contacto">Demo</Button></div>
+    <div class="only-narrow menu-btn">
+      <Button variant="ghost" size="sm" data-menu-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="when-closed"><Icon name="menu" size={16} strokeWidth={2} /></span>
+        <span class="when-open"><Icon name="x" size={16} strokeWidth={2} /></span>
+      </Button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-nav" aria-label="Menú móvil" inert>
+    {
+      NAV_LINKS.map((l) => (
+        <a href={l.href} data-nav={l.id} aria-current={isCurrent(l.id) ? 'page' : undefined}>
+          {l.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="scrim" data-menu-scrim aria-hidden="true"></div>
+</header>
+
+<script>
+  import '../../scripts/header';
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--color-canvas-dark);
+    border-bottom: 1px solid var(--line);
+  }
+  .progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 100%;
+    background: var(--color-primary);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 1;
+  }
+  .bar {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 64px;
+    padding: 0 clamp(20px, 4vw, 32px);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    color: var(--fg-1);
+  }
+  .main-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+  .main-nav a,
+  .mobile-nav a {
+    color: var(--color-text-muted);
+  }
+  .main-nav a {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font: 500 14px/1.4 var(--font-ui);
+  }
+  .main-nav a:hover {
+    background: var(--overlay-hover);
+    color: var(--color-text-primary);
+  }
+  .main-nav a[aria-current='page'],
+  .mobile-nav a[aria-current='page'] {
+    color: var(--color-text-primary);
+  }
+  .spacer {
+    flex: 1;
+  }
+
+  /* Menú móvil: panel superpuesto bajo el header (no empuja el contenido) */
+  .mobile-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 8px clamp(20px, 4vw, 32px) 20px;
+    background: var(--color-canvas-dark);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-dropdown);
+    opacity: 0;
+    transform: translateY(-12px);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-normal) var(--ease-flow),
+      transform var(--dur-normal) var(--ease-flow),
+      visibility 0s linear var(--dur-normal);
+  }
+  .mobile-nav[data-open] {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    border-bottom: 1px solid var(--line);
+    font: 600 18px/1.2 var(--font-display);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity var(--dur-normal) var(--ease-flow),
+      transform var(--dur-normal) var(--ease-flow);
+  }
+  .mobile-nav[data-open] a {
+    opacity: 1;
+    transform: none;
+  }
+  .mobile-nav[data-open] a:nth-child(1) {
+    transition-delay: 40ms;
+  }
+  .mobile-nav[data-open] a:nth-child(2) {
+    transition-delay: 80ms;
+  }
+  .mobile-nav[data-open] a:nth-child(3) {
+    transition-delay: 120ms;
+  }
+  .mobile-nav[data-open] a:nth-child(4) {
+    transition-delay: 160ms;
+  }
+
+  /* Velo que atenúa la página mientras el menú está abierto */
+  .scrim {
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 1;
+    background: rgba(9, 13, 22, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-normal) var(--ease-flow),
+      visibility 0s linear var(--dur-normal);
+  }
+  .scrim[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Icono del botón de menú: hamburguesa ↔ cerrar */
+  .when-closed,
+  .when-open {
+    display: contents;
+  }
+  .menu-btn :global([aria-expanded='true'] .when-closed),
+  .menu-btn :global([aria-expanded='false'] .when-open) {
+    display: none;
+  }
+
+  /* Variante ancha (≥1040px) / estrecha (<1040px) */
+  .only-narrow {
+    display: none;
+  }
+  @media (max-width: 1039px) {
+    .only-wide {
+      display: none;
+    }
+    .only-narrow {
+      display: block;
+    }
+    .spacer.only-narrow {
+      display: block;
+    }
+  }
+  @media (min-width: 1040px) {
+    .mobile-nav,
+    .scrim {
+      display: none;
+    }
+  }
+  /* En móviles muy estrechos el gap de 32px empuja el botón de menú fuera de la pantalla */
+  @media (max-width: 480px) {
+    .bar {
+      gap: 12px;
+    }
+  }
+</style>

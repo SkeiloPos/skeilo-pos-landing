@@ -1,0 +1,112 @@
+---
+import Logo from '../ui/Logo.astro';
+import { FOOTER_LINKS, SOCIAL_LINKS } from '../../data/site';
+---
+
+<footer>
+  <div class="grid">
+    <div class="col about">
+      <span class="col-title">Sobre SkeiloPOS</span>
+      <span class="text">
+        Sistema POS y de pedidos para heladerías, granizados, bubble tea y bebidas frías. Ventas, pedidos e inventario en un solo flujo.
+      </span>
+      <Logo height={40} />
+    </div>
+
+    <div class="col">
+      <span class="col-title">Enlaces</span>
+      {FOOTER_LINKS.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+    </div>
+
+    <div class="col">
+      <span class="col-title">Redes</span>
+      {SOCIAL_LINKS.map((name) => <a class="link" href="#">{name}</a>)}
+    </div>
+
+    <div class="col">
+      <span class="col-title">Contacto</span>
+      <span class="text tight">[WhatsApp]</span>
+      <a class="link tight" href="mailto:skeilo.tech@gmail.com">skeilo.tech@gmail.com</a>
+      <span class="text tight">Cartagena de Indias, Colombia</span>
+    </div>
+
+    <div class="col news">
+      <span class="col-title">Novedades</span>
+      <span class="text tight">Nuevas funciones y consejos para vender más en hora pico. Un correo al mes.</span>
+    </div>
+  </div>
+
+  <div class="legal">
+    <span>© 2026 SkeiloPOS. Todos los derechos reservados.</span>
+    <nav aria-label="Legal">
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/terminos">Términos y condiciones</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 32px) 32px;
+    border-top: 1px solid var(--line);
+  }
+  .grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 32px;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .about {
+    max-width: 320px;
+  }
+  .news {
+    max-width: 360px;
+  }
+  .col-title {
+    font: 600 14px var(--font-ui);
+    color: var(--fg-1);
+  }
+  .text {
+    font: 400 14px/1.6 var(--font-ui);
+    color: var(--fg-3);
+  }
+  .text.tight {
+    line-height: 1.5;
+  }
+  .link {
+    font: 400 14px var(--font-ui);
+    color: var(--fg-3);
+  }
+  .link.tight {
+    line-height: 1.5;
+  }
+  .legal {
+    max-width: 1120px;
+    margin: 40px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font: 400 13px var(--font-ui);
+    color: var(--fg-4);
+  }
+  .legal nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .legal a {
+    color: var(--fg-3);
+  }
+  .legal a:hover {
+    color: var(--fg-1);
+  }
+</style>

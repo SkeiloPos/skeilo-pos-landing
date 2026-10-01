@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import logoLight from '../../assets/logos/logo-claro-1200.png';
+import logoDark from '../../assets/logos/logo-oscuro-1200.png';
+
+interface Props {
+  /** Alto visible en px (el ancho se calcula solo). */
+  height?: number;
+}
+
+const { height = 36 } = Astro.props;
+// Se sirve al triple del tamaño visible para que se vea nítido en pantallas retina.
+const intrinsic = height * 3;
+---
+
+<span class="logo" style={`--logo-h:${height}px`}>
+  <Image class="logo-light" src={logoLight} alt="SkeiloPOS" height={intrinsic} format="webp" quality={95} />
+  <Image class="logo-dark" src={logoDark} alt="SkeiloPOS" height={intrinsic} format="webp" quality={95} />
+</span>
+
+<style>
+  .logo {
+    display: contents;
+  }
+  .logo :global(img) {
+    height: var(--logo-h);
+    width: auto;
+    max-width: none;
+    display: block;
+    /* En contenedores flex en columna evita que la imagen se estire a todo el ancho */
+    align-self: flex-start;
+  }
+  /* El logo claro es el del tema light; el oscuro, el del tema dark */
+  :global([data-theme='dark']) .logo :global(.logo-light),
+  :global(:root:not([data-theme='dark'])) .logo :global(.logo-dark) {
+    display: none;
+  }
+</style>
