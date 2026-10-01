@@ -1,0 +1,284 @@
+---
+import Button from '../ui/Button.astro';
+import Checkbox from '../ui/Checkbox.astro';
+import Icon from '../ui/Icon.astro';
+import Input from '../ui/Input.astro';
+import Select from '../ui/Select.astro';
+import { BUSINESS_OPTIONS, IMPROVE_OPTIONS, POS_COUNT_OPTIONS, PROCESS } from '../../data/contact';
+---
+
+<section id="contacto" data-screen-label="Contacto · Demo">
+  <div class="grid">
+    <div class="intro">
+      <p class="eyebrow">Solicitar demo</p>
+      <h2>¿Listo para cambiar el ritmo de tu negocio?</h2>
+      <p class="lead-text">Muéstranos cómo funciona hoy. Te enseñamos cómo podría funcionar con SkeiloPOS.</p>
+      <ol>
+        {
+          PROCESS.map((step) => (
+            <li>
+              <span class="n" data-accent="list">{step.n}</span>
+              <span class="step">
+                <span class="step-title">{step.title}</span>
+                <span class="step-text">{step.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="panel">
+      <form data-contact-form novalidate>
+        <div class="fields">
+          <Input label="Nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" />
+          <Input label="Negocio" name="negocio" placeholder="Nombre del local" autocomplete="organization" />
+          <Input label="Email" type="email" icon="mail" name="email" placeholder="tu@correo.com" autocomplete="email" />
+          <Input label="WhatsApp / teléfono" type="tel" icon="phone" name="tel" placeholder="300 000 0000" autocomplete="tel" />
+          <Select label="Tipo de negocio" name="tipo" options={BUSINESS_OPTIONS} value="Heladería" />
+          <Select label="¿Cuántos puntos de venta tienes?" name="puntos" options={POS_COUNT_OPTIONS} value="1" />
+        </div>
+
+        <fieldset>
+          <legend>¿Qué quieres mejorar?</legend>
+          <div class="improve">
+            {IMPROVE_OPTIONS.map((label) => <Checkbox {label} name="mejorar" value={label} />)}
+          </div>
+        </fieldset>
+
+        <label class="textarea">
+          Cuéntanos un poco sobre tu negocio
+          <textarea
+            name="mensaje"
+            rows="4"
+            placeholder="Cuántas personas atienden, cómo toman pedidos hoy, qué te frustra en hora pico…"
+          ></textarea>
+        </label>
+
+        <p class="error" role="alert" data-form-error hidden></p>
+
+        <Button type="submit" size="lg" fullWidth iconRight="arrow-right">Quiero conocer SkeiloPOS</Button>
+        <p class="privacy">Solo usamos estos datos para contactarte sobre la demo.</p>
+      </form>
+
+      <div class="success" role="status" tabindex="-1" data-form-success hidden>
+        <span class="success-icon"><Icon name="check" size={28} strokeWidth={2.5} /></span>
+        <h3>Recibido, <span data-first-name>gracias</span>.</h3>
+        <p>Te escribimos por WhatsApp o email para agendar la demo. Ten a mano tu menú y precios: la preparamos con ellos.</p>
+        <div><Button variant="outline" href="/docs">Mientras tanto, ver la documentación</Button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const errorEl = document.querySelector<HTMLElement>('[data-form-error]');
+  const success = document.querySelector<HTMLElement>('[data-form-success]');
+  const firstNameEl = document.querySelector<HTMLElement>('[data-first-name]');
+
+  const showError = (message: string, field?: string) => {
+    if (!errorEl || !form) return;
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+    if (field) form.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+  };
+
+  const clearError = () => {
+    if (errorEl) errorEl.hidden = true;
+  };
+
+  form?.addEventListener('input', clearError);
+  form?.addEventListener('change', clearError);
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const nombre = String(data.get('nombre') ?? '').trim();
+    const email = String(data.get('email') ?? '');
+    const tel = String(data.get('tel') ?? '');
+
+    if (!nombre) return showError('Escribe tu nombre.', 'nombre');
+    if (!/.+@.+\..+/.test(email)) return showError('Revisa el email.', 'email');
+    if (tel.replace(/\D/g, '').length < 7) return showError('Escribe un WhatsApp o teléfono válido.', 'tel');
+
+    clearError();
+    if (firstNameEl) firstNameEl.textContent = nombre.split(' ')[0] || 'gracias';
+    form.hidden = true;
+    if (success) {
+      success.hidden = false;
+      success.focus({ preventScroll: true });
+      success.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  });
+</script>
+
+<style>
+  section {
+    padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 32px) clamp(72px, 10vw, 112px);
+    border-bottom: 1px solid var(--line);
+  }
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(40px, 5vw, 72px);
+    align-items: start;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  h2 {
+    margin: 0;
+    font: 700 clamp(38px, 5vw, 60px) / 1.04 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--fg-1);
+    text-wrap: balance;
+  }
+  .lead-text {
+    margin: 0;
+    max-width: 520px;
+    font: 400 18px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+  ol {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .n {
+    font: 700 20px/1.3 var(--font-number);
+    color: var(--color-primary-text);
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .step-title {
+    font: 600 17px/1.3 var(--font-ui);
+    color: var(--fg-1);
+  }
+  .step-text {
+    font: 400 15px/1.5 var(--font-ui);
+    color: var(--fg-3);
+  }
+
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: clamp(20px, 3vw, 32px);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  form[hidden] {
+    display: none;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font: 500 13px var(--font-ui);
+    color: var(--fg-2);
+  }
+  .improve {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px 16px;
+  }
+  .textarea {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font: 500 13px var(--font-ui);
+    color: var(--fg-2);
+  }
+  textarea {
+    resize: vertical;
+    padding: 12px 14px;
+    background: var(--color-surface-soft);
+    color: var(--fg-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    font: 400 15px/1.5 var(--font-ui);
+    outline: none;
+  }
+  textarea:focus {
+    border-color: var(--color-primary-border);
+    box-shadow: var(--focus-ring-input);
+  }
+  .error {
+    margin: 0;
+    font: 500 14px var(--font-ui);
+    color: var(--color-error);
+  }
+  .error[hidden] {
+    display: none;
+  }
+  .privacy {
+    margin: 0;
+    font: 400 13px/1.5 var(--font-ui);
+    color: var(--fg-4);
+  }
+
+  .success {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+    outline: none;
+  }
+  .success[hidden] {
+    display: none;
+  }
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .success h3 {
+    margin: 0;
+    font: 700 32px/1.1 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--fg-1);
+  }
+  .success p {
+    margin: 0;
+    font: 400 17px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+</style>
