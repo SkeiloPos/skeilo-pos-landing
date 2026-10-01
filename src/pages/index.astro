@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Clients from '../components/home/Clients.astro';
+import About from '../components/home/About.astro';
+import Why from '../components/home/Why.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Features from '../components/home/Features.astro';
+import Connected from '../components/home/Connected.astro';
+import HomeCta from '../components/home/HomeCta.astro';
+import SolutionsHero from '../components/solutions/SolutionsHero.astro';
+import ProblemSection from '../components/solutions/ProblemSection.astro';
+import Plans from '../components/pricing/Plans.astro';
+import Billing from '../components/pricing/Billing.astro';
+import Faq from '../components/pricing/Faq.astro';
+import Story from '../components/about/Story.astro';
+import Photo from '../components/about/Photo.astro';
+import Principles from '../components/about/Principles.astro';
+import Contact from '../components/contact/Contact.astro';
+import { PROBLEMS } from '../data/solutions';
+---
+
+<BaseLayout>
+  <!-- Home -->
+  <Hero />
+  <Clients />
+  <About />
+  <Why />
+  <HowItWorks />
+  <Features />
+  <Connected />
+  <HomeCta />
+
+  <!-- Soluciones -->
+  <SolutionsHero />
+  {PROBLEMS.map((problem) => <ProblemSection {problem} />)}
+
+  <!-- Precios -->
+  <Plans />
+  <Billing />
+  <Faq />
+
+  <!-- Nosotros -->
+  <Story />
+  <Photo />
+  <Principles />
+
+  <!-- Contacto -->
+  <Contact />
+</BaseLayout>
