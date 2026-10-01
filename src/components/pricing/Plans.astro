@@ -1,0 +1,58 @@
+---
+import PricingCard from '../ui/PricingCard.astro';
+import { PLANS } from '../../data/pricing';
+---
+
+<section id="precios" data-screen-label="Precios · Planes">
+  <div class="inner">
+    <div class="intro">
+      <p class="eyebrow">Precios</p>
+      <h2>Precios claros.</h2>
+      <p class="lead">Elige según cuántos puntos de venta tienes y cómo atiendes. Todos los planes incluyen el POS completo.</p>
+    </div>
+    <div class="plans">
+      {PLANS.map((plan) => <PricingCard {...plan} ctaHref="/#contacto" />)}
+    </div>
+    <p class="note">Precios por confirmar. Los valores aparecerán aquí cuando estén definidos.</p>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 32px) clamp(72px, 10vw, 112px);
+    border-bottom: 1px solid var(--line);
+  }
+  .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+  }
+  h2 {
+    margin: 0;
+    font: 700 clamp(40px, 6vw, 72px) / 1.02 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--fg-1);
+  }
+  .lead {
+    text-wrap: wrap;
+  }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .note {
+    margin: 0;
+    font: 400 14px var(--font-ui);
+    color: var(--fg-4);
+  }
+</style>

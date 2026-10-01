@@ -1,0 +1,125 @@
+---
+import Icon from '../ui/Icon.astro';
+import { FAQS } from '../../data/pricing';
+---
+
+<section data-screen-label="Precios · Preguntas">
+  <div class="inner">
+    <h3>Preguntas directas.</h3>
+    <div class="list faq-list">
+      {
+        FAQS.map((faq) => (
+          <details>
+            <summary>
+              <span>{faq.q}</span>
+              <Icon class="chevron" name="chevron-down" size={20} strokeWidth={2} color="var(--fg-3)" />
+            </summary>
+            <div class="content">
+              <p>{faq.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Acordeón animado sobre <details>: anima la altura del contenido al abrir y cerrar
+  const DURATION = 260;
+  const EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLDetailsElement>('.faq-list details').forEach((details) => {
+    const summary = details.querySelector('summary')!;
+    const content = details.querySelector<HTMLElement>('.content')!;
+    let animation: Animation | null = null;
+
+    const run = (from: number, to: number, onFinish: () => void) => {
+      animation?.cancel();
+      if (reduceMotion.matches) return onFinish();
+      animation = content.animate(
+        { height: [`${from}px`, `${to}px`], opacity: [from ? 1 : 0, to ? 1 : 0] },
+        { duration: DURATION, easing: EASING },
+      );
+      animation.onfinish = () => {
+        animation = null;
+        onFinish();
+      };
+      animation.oncancel = () => {
+        animation = null;
+      };
+    };
+
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      const closing = details.open && !details.hasAttribute('data-closing');
+      if (closing) {
+        details.setAttribute('data-closing', '');
+        run(content.getBoundingClientRect().height, 0, () => {
+          details.open = false;
+          details.removeAttribute('data-closing');
+        });
+      } else {
+        details.removeAttribute('data-closing');
+        const from = details.open ? content.getBoundingClientRect().height : 0;
+        details.open = true;
+        run(from, content.getBoundingClientRect().height, () => {});
+      }
+    });
+  });
+</script>
+
+<style>
+  section {
+    padding: clamp(72px, 10vw, 112px) clamp(20px, 4vw, 32px);
+    border-bottom: 1px solid var(--line);
+  }
+  .inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  h3 {
+    margin: 0;
+    font: 700 clamp(28px, 3.6vw, 40px) / 1.1 var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--fg-1);
+  }
+  .list {
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 4px 0;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font: 600 17px/1.4 var(--font-ui);
+    color: var(--fg-1);
+  }
+  summary :global(.chevron) {
+    transition: transform var(--dur-normal) var(--ease-flow);
+  }
+  details[open]:not([data-closing]) summary :global(.chevron) {
+    transform: rotate(180deg);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .content {
+    overflow: hidden;
+  }
+  p {
+    margin: 0 0 16px;
+    font: 400 16px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+</style>
