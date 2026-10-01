@@ -1,0 +1,162 @@
+---
+import Badge from '../ui/Badge.astro';
+import Icon from '../ui/Icon.astro';
+import { ORBIT } from '../../data/home';
+---
+
+<section data-screen-label="Home · Todo conectado">
+  <div class="band">
+    <div class="inner">
+      <div class="badge-row"><Badge tone="neutral" pill>Todo conectado</Badge></div>
+      <h2 class="h-section">Conecta caja, cocina y mesa.</h2>
+      <p class="lead">Un pedido entra una vez y llega a todos lados: preparación, inventario, pagos y reportes.</p>
+
+      <div class="orbit" aria-hidden="true">
+        <div class="ring"></div>
+        {
+          ORBIT.map((node) => (
+            <span class="node" style={`left:${node.x}%;top:${node.y}px`}>
+              <span class="node-icon" style={`color:${node.color}`}>
+                <Icon name={node.icon} size={20} />
+              </span>
+              <span class="node-label">{node.label}</span>
+            </span>
+          ))
+        }
+        <span class="core"><Icon name="zap" size={30} strokeWidth={2} /></span>
+      </div>
+
+      <figure>
+        <blockquote>[TESTIMONIAL REAL] — Espacio reservado para la opinión de un cliente real sobre cómo cambió su hora pico.</blockquote>
+        <figcaption>
+          <span class="avatar"></span>
+          <span class="who">
+            <span class="who-name">[Nombre]</span>
+            <span class="who-role">[Cargo · Negocio]</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 0 clamp(12px, 2vw, 24px);
+  }
+  .band {
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: clamp(72px, 10vw, 112px) clamp(20px, 4vw, 32px);
+  }
+  .inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+  }
+  .lead {
+    max-width: 620px;
+  }
+  .orbit {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 260px;
+    margin-top: 24px;
+    overflow: hidden;
+  }
+  .ring {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 56px;
+    height: 560px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 50%;
+  }
+  .node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .node-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-dropdown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .node-label {
+    font: 500 12px var(--font-ui);
+    color: var(--fg-3);
+    white-space: nowrap;
+  }
+  .core {
+    position: absolute;
+    left: 50%;
+    top: 56px;
+    transform: translate(-50%, -50%);
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  figure {
+    margin: 0;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  blockquote {
+    margin: 0;
+    font: 500 18px/1.55 var(--font-ui);
+    color: var(--fg-3);
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px dashed var(--line-strong);
+    background: var(--color-surface-soft);
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+  }
+  .who-name {
+    font: 600 14px var(--font-ui);
+    color: var(--fg-1);
+  }
+  .who-role {
+    font: 400 13px var(--font-ui);
+    color: var(--fg-3);
+  }
+</style>

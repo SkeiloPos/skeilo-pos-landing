@@ -1,0 +1,101 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import { STEPS } from '../../data/home';
+---
+
+<section id="rush" data-screen-label="Home · 3 pasos">
+  <div class="band">
+    <div class="card">
+      <div class="copy">
+        <div class="badge-row"><Badge tone="neutral" pill>Cómo funciona</Badge></div>
+        <h2 class="h-section">De la comanda al mostrador. En 3 pasos.</h2>
+        <p class="lead">Sin instalaciones complicadas ni manuales. Así se ve un pedido con SkeiloPOS.</p>
+        <div class="ctas">
+          <Button href="/#contacto">Solicitar demo</Button>
+          <Button variant="outline" href="/#soluciones">Ver soluciones</Button>
+        </div>
+      </div>
+      <ol>
+        {
+          STEPS.map((step) => (
+            <li>
+              <span class="step-head">
+                <Badge tone="lime">{step.n}</Badge>
+                <span class="step-title">{step.title}</span>
+              </span>
+              <span class="step-text">{step.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 0 clamp(12px, 2vw, 24px);
+  }
+  .band {
+    background: var(--color-surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: clamp(72px, 10vw, 112px) clamp(20px, 4vw, 32px);
+  }
+  .card {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: clamp(24px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .badge-row {
+    display: flex;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  li {
+    background: var(--color-surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .step-title {
+    font: 600 17px/1.3 var(--font-ui);
+    color: var(--fg-1);
+  }
+  .step-text {
+    font: 400 15px/1.55 var(--font-ui);
+    color: var(--fg-3);
+  }
+</style>

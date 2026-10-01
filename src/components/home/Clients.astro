@@ -1,0 +1,49 @@
+---
+import { CLIENT_LOGO_SLOTS } from '../../data/home';
+---
+
+<section data-screen-label="Home · Clientes">
+  <div class="inner">
+    <p>Negocios que ya venden con SkeiloPOS</p>
+    <div class="logos">
+      {CLIENT_LOGO_SLOTS.map((slot) => <div class="slot">{slot}</div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 48px clamp(20px, 4vw, 32px);
+  }
+  .inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  p {
+    margin: 0;
+    font: 400 14px var(--font-ui);
+    color: var(--fg-3);
+    text-align: center;
+  }
+  .logos {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .slot {
+    height: 56px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 600 12px var(--font-ui);
+    letter-spacing: 0.04em;
+    color: var(--fg-4);
+  }
+</style>

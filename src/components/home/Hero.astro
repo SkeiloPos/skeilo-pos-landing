@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import hero1 from '../../assets/photos/hero-1.png';
+import hero2 from '../../assets/photos/hero-2.png';
+import hero3 from '../../assets/photos/hero-3.png';
+import { HERO_HEADLINES } from '../../data/home';
+
+interface Props {
+  /** Variante de titular: 0 «Menos filas. Más ventas.» · 1 «Tu heladería, a otro ritmo.» · 2 «Del caos a la velocidad.» */
+  headline?: 0 | 1 | 2;
+}
+
+const { headline = 0 } = Astro.props;
+const [first, second] = HERO_HEADLINES[headline];
+// Las tres fotos comparten composición: ancho de columna ≈ mitad del contenedor
+const sizes = '(min-width: 960px) 340px, 60vw';
+---
+
+<section data-screen-label="Home · Hero">
+  <!-- data-rv desde el servidor: el hero nace oculto y entra al cargar, sin parpadeo -->
+  <div class="grid" data-rv>
+    <div class="copy">
+      <Badge tone="lime" pill dot>POS para heladerías, granizados y bebidas frías</Badge>
+      <h1>
+        {first}<br />
+        <span class="hl" data-accent="fill">
+          {second}
+          <svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none">
+            <path d="M2 8 Q 50 1 100 6 T 198 4" fill="none" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+        </span>
+      </h1>
+      <p>SkeiloPOS conecta ventas, pedidos e inventario para que tu negocio opere rápido incluso cuando el local está lleno.</p>
+      <div class="ctas">
+        <Button size="lg" iconRight="arrow-right" href="/#contacto">Solicitar una demo</Button>
+        <Button size="lg" variant="outline" icon="play" href="#rush">Ver cómo funciona</Button>
+      </div>
+    </div>
+
+    <div class="media">
+      <Image
+        class="tall"
+        src={hero1}
+        alt="Operadora cobrando con una tablet POS en el mostrador de una heladería"
+        widths={[320, 640, 896]}
+        {sizes}
+        quality={85}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <Image
+        src={hero2}
+        alt="Equipo preparando granizados y bubble tea en hora pico"
+        widths={[320, 640, 1024]}
+        {sizes}
+        quality={85}
+        loading="eager"
+      />
+      <Image
+        src={hero3}
+        alt="Cliente pagando con el celular en el punto de venta"
+        widths={[320, 640, 1024]}
+        {sizes}
+        quality={85}
+        loading="eager"
+      />
+      <div class="toast">
+        <span class="toast-icon" data-accent="soft"><Icon name="bell-ring" size={18} strokeWidth={2} /></span>
+        <span class="toast-text">
+          <span class="toast-title">Pedido #1043 listo</span>
+          <span class="toast-sub">Mesa 3 · Pagado</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 32px) clamp(32px, 5vw, 56px);
+  }
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  h1 {
+    margin: 0;
+    font: 700 clamp(40px, 5.6vw, 68px) / 1.08 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--fg-1);
+    text-wrap: balance;
+  }
+  .hl {
+    position: relative;
+    display: inline-block;
+    color: var(--color-primary);
+  }
+  .hl svg {
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 10px;
+  }
+  p {
+    margin: 0;
+    max-width: 520px;
+    font: 400 18px/1.6 var(--font-ui);
+    color: var(--fg-2);
+    text-wrap: pretty;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .media {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    height: clamp(340px, 40vw, 460px);
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    display: block;
+  }
+  .media :global(img.tall) {
+    grid-row: span 2;
+  }
+  .toast {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-overlay);
+  }
+  .toast-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .toast-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .toast-title {
+    font: 600 14px var(--font-ui);
+    color: var(--fg-1);
+  }
+  .toast-sub {
+    font: 400 13px var(--font-ui);
+    color: var(--fg-3);
+  }
+</style>

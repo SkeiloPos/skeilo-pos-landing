@@ -1,0 +1,102 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import OrderCard from '../ui/OrderCard.astro';
+import { ABOUT_CHIPS, ORDER_ITEMS_MANGO } from '../../data/home';
+---
+
+<section data-screen-label="Home · Sobre SkeiloPOS">
+  <div class="grid">
+    <div class="copy">
+      <div class="badge-row"><Badge tone="neutral" pill>Sobre SkeiloPOS</Badge></div>
+      <h2 class="h-section">Un POS hecho para el mostrador de bebidas frías.</h2>
+      <p class="lead">
+        Heladería, granizados o bubble tea: SkeiloPOS toma el pedido, lo cobra, lo manda a preparación y descuenta el inventario. Tú ves todo en una pantalla.
+      </p>
+      <div class="ctas">
+        <Button href="/#soluciones">Ver soluciones</Button>
+        <Button variant="outline" href="/#nosotros">Por qué existimos</Button>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="true">
+      <div class="order">
+        <OrderCard number={1043} customer="Mesa 3" channel="qr" items={ORDER_ITEMS_MANGO} total={28000} status="ready" payment="paid" elapsed="3 min" />
+      </div>
+      {
+        ABOUT_CHIPS.map((chip) => (
+          <span class="chip" style={`left:${chip.x}%;top:${chip.y}%`}>
+            <span class="chip-icon" style={`color:${chip.color}`}>
+              <Icon name={chip.icon} size={16} strokeWidth={2} />
+            </span>
+            {chip.text}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: clamp(72px, 10vw, 112px) clamp(20px, 4vw, 32px);
+  }
+  .grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .badge-row {
+    display: flex;
+  }
+  .lead {
+    max-width: 500px;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .visual {
+    position: relative;
+    min-height: 380px;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+  .order {
+    width: min(100%, 300px);
+  }
+  .chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-dropdown);
+    font: 500 13px var(--font-ui);
+    color: var(--fg-1);
+    white-space: nowrap;
+  }
+  .chip-icon {
+    display: flex;
+  }
+</style>

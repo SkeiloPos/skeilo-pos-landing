@@ -1,0 +1,136 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import FeatureCard from '../ui/FeatureCard.astro';
+import ProductCard from '../ui/ProductCard.astro';
+import OrderCard from '../ui/OrderCard.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import MetricCard from '../ui/MetricCard.astro';
+import { ORDER_ITEMS_MANGO, ORDER_ITEMS_TARO, PAYMENTS, SALES_SERIES, STOCK_SHORT } from '../../data/home';
+---
+
+<section data-screen-label="Home · Funciones">
+  <div class="inner">
+    <header>
+      <div class="badge-row"><Badge tone="neutral" pill>Funciones</Badge></div>
+      <h2 class="h-section">Lo que hace diferente a SkeiloPOS.</h2>
+      <p class="lead">Cada función resuelve algo que pasa en tu local un sábado a las 6:30 p. m.</p>
+      <div class="ctas">
+        <Button href="/#contacto">Hablar con un asesor</Button>
+        <Button variant="outline" href="/docs">Ver la documentación</Button>
+      </div>
+    </header>
+
+    <div class="cards">
+      <FeatureCard icon="shopping-cart" title="Cobro en tres toques" description="Catálogo táctil, toppings y cobro en la misma pantalla.">
+        <div class="products">
+          <ProductCard name="Granizado de mango" price={12000} category="Granizados" qty={2} />
+          <ProductCard name="Limonada de coco" price={10000} category="Limonadas" icon="glass-water" />
+        </div>
+      </FeatureCard>
+
+      <FeatureCard icon="receipt" title="Pedidos claros" description="Cada pedido llega a preparación con sabor, toppings y notas.">
+        <OrderCard number={1051} customer="Mostrador" channel="store" items={ORDER_ITEMS_TARO} total={14000} status="preparing" payment="paid" elapsed="2 min" />
+      </FeatureCard>
+
+      <FeatureCard icon="qr-code" tone="violet" title="Pedidos por QR" description="Tus clientes piden y pagan desde la mesa. Tú solo preparas.">
+        <OrderCard number={1053} customer="Mesa 4" channel="qr" items={ORDER_ITEMS_MANGO} total={28000} status="new" payment="paid" elapsed="ahora" />
+      </FeatureCard>
+
+      <FeatureCard icon="package" title="Inventario con alertas" description="Cada venta descuenta insumos y te avisa antes de agotarse.">
+        <div class="rows">
+          {
+            STOCK_SHORT.map((item) => (
+              <div class="row">
+                <span class="row-name">{item.name}</span>
+                <StatusBadge status={item.status} />
+              </div>
+            ))
+          }
+        </div>
+      </FeatureCard>
+
+      <FeatureCard icon="chart-column" title="Reportes en tiempo real" description="Mira qué vendes, cuándo y cuánto. Sin esperar al cierre.">
+        <MetricCard label="Ventas de hoy" value="$1.284.000" period="Hasta 7:00 p. m." series={SALES_SERIES} />
+      </FeatureCard>
+
+      <FeatureCard icon="credit-card" tone="violet" title="Pagos que cuadran" description="Efectivo, transferencia o tarjeta, registrados en cada venta.">
+        <div class="rows">
+          {
+            PAYMENTS.map((pay) => (
+              <div class="row">
+                <span class="row-name">
+                  {pay.name} · <span class="num">{pay.amount}</span>
+                </span>
+                <StatusBadge status={pay.status} />
+              </div>
+            ))
+          }
+        </div>
+      </FeatureCard>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: clamp(72px, 10vw, 112px) clamp(20px, 4vw, 32px);
+  }
+  .inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+  }
+  .lead {
+    max-width: 640px;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .row-name {
+    font: 500 14px var(--font-ui);
+    color: var(--fg-1);
+  }
+  .num {
+    font-family: var(--font-number);
+  }
+</style>
