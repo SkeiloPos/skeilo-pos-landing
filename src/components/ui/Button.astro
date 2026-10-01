@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: string;
+  iconRight?: string;
+  fullWidth?: boolean;
+  /** Si se pasa href, se renderiza un <a> con el aspecto del botón. */
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const SIZES = {
+  sm: { icon: 16 },
+  md: { icon: 18 },
+  lg: { icon: 20 },
+};
+
+const {
+  variant = 'primary',
+  size = 'md',
+  icon,
+  iconRight,
+  fullWidth = false,
+  href,
+  type = 'button',
+  disabled = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const iconSize = SIZES[size].icon;
+const classes = ['btn', `v-${variant}`, `s-${size}`, { full: fullWidth }, className];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      {icon && <Icon name={icon} size={iconSize} strokeWidth={2} />}
+      <slot />
+      {iconRight && <Icon name={iconRight} size={iconSize} strokeWidth={2} />}
+    </a>
+  ) : (
+    <button type={type} disabled={disabled} class:list={classes} {...rest}>
+      {icon && <Icon name={icon} size={iconSize} strokeWidth={2} />}
+      <slot />
+      {iconRight && <Icon name={iconRight} size={iconSize} strokeWidth={2} />}
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--h);
+    padding: 0 var(--px);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    color: var(--fg);
+    font: 600 var(--fs) / 1 var(--font-ui);
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    opacity: 1;
+    transition:
+      background var(--dur-fast) var(--ease-flow),
+      transform var(--dur-fast) var(--ease-flow);
+  }
+  .btn:hover {
+    background: var(--bg-hover);
+    color: var(--fg);
+    text-decoration: none;
+    opacity: 1;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    background: var(--color-surface-soft);
+    color: var(--color-text-subtle);
+    border-color: var(--color-border);
+    cursor: not-allowed;
+    transform: none;
+  }
+  .full {
+    display: flex;
+    width: 100%;
+  }
+
+  .s-sm {
+    --h: 32px;
+    --px: 14px;
+    --fs: 13px;
+  }
+  .s-md {
+    --h: 40px;
+    --px: 24px;
+    --fs: 14px;
+  }
+  .s-lg {
+    --h: 48px;
+    --px: 28px;
+    --fs: 15px;
+  }
+
+  .v-primary {
+    --bg: var(--color-primary);
+    --bg-hover: var(--color-primary-active);
+    --fg: var(--color-on-primary);
+    --bd: transparent;
+  }
+  .v-secondary {
+    --bg: var(--color-surface);
+    --bg-hover: var(--color-surface-elevated);
+    --fg: var(--color-text-primary);
+    --bd: var(--color-border);
+  }
+  .v-outline {
+    --bg: transparent;
+    --bg-hover: var(--overlay-hover);
+    --fg: var(--color-text-primary);
+    --bd: var(--color-border);
+  }
+  .v-ghost {
+    --bg: transparent;
+    --bg-hover: var(--overlay-hover);
+    --fg: var(--color-text-secondary);
+    --bd: transparent;
+  }
+  .v-danger {
+    --bg: var(--color-error);
+    --bg-hover: var(--color-error-active);
+    --fg: #ffffff;
+    --bd: transparent;
+  }
+</style>

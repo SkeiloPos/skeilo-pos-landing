@@ -1,0 +1,32 @@
+---
+import Badge from './Badge.astro';
+
+type Tone = 'neutral' | 'lime' | 'violet' | 'warning' | 'error' | 'info';
+
+const STATUS: Record<string, [Tone, string, string]> = {
+  new: ['violet', 'sparkle', 'Nuevo'],
+  preparing: ['warning', 'flame', 'Preparando'],
+  ready: ['lime', 'bell-ring', 'Listo'],
+  completed: ['neutral', 'check', 'Entregado'],
+  cancelled: ['error', 'x', 'Cancelado'],
+  pending: ['warning', 'clock', 'Pendiente'],
+  paid: ['lime', 'check', 'Pagado'],
+  failed: ['error', 'circle-x', 'Rechazado'],
+  cash_pending: ['warning', 'banknote', 'Efectivo por confirmar'],
+  transfer_pending: ['violet', 'arrow-left-right', 'Transferencia por validar'],
+  stock_ok: ['neutral', 'package', 'Stock normal'],
+  stock_low: ['warning', 'triangle-alert', 'Stock bajo'],
+  stock_out: ['error', 'package-x', 'Agotado'],
+  high_rotation: ['lime', 'trending-up', 'Alta rotación'],
+};
+
+interface Props {
+  status: string;
+  label?: string;
+}
+
+const { status, label } = Astro.props;
+const [tone, icon, copy] = STATUS[status] ?? STATUS.pending;
+---
+
+<Badge tone={tone} icon={icon}>{label ?? copy}</Badge>

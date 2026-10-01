@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  tone?: 'neutral' | 'lime' | 'violet' | 'warning' | 'error' | 'info';
+  icon?: string;
+  dot?: boolean;
+  pill?: boolean;
+}
+
+const { tone = 'neutral', icon, dot = false, pill = false } = Astro.props;
+---
+
+<span class:list={['badge', `tone-${tone}`, { pill }]} data-accent={tone === 'lime' ? 'soft' : undefined}>
+  {dot && <span class="dot" />}
+  {icon && <Icon name={icon} size={13} strokeWidth={2} />}
+  <slot />
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: var(--radius-xs);
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font: 600 12px/1 var(--font-ui);
+    white-space: nowrap;
+  }
+  .pill {
+    border-radius: var(--radius-pill);
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--badge-fg);
+  }
+  .tone-neutral {
+    --badge-bg: rgba(148, 163, 184, 0.12);
+    --badge-fg: var(--color-text-secondary);
+  }
+  .tone-lime {
+    --badge-bg: var(--color-primary-soft);
+    --badge-fg: var(--color-primary-text);
+  }
+  .tone-violet {
+    --badge-bg: var(--color-secondary-soft);
+    --badge-fg: var(--color-secondary-text);
+  }
+  .tone-warning {
+    --badge-bg: var(--color-warning-soft);
+    --badge-fg: var(--color-warning);
+  }
+  .tone-error {
+    --badge-bg: var(--color-error-soft);
+    --badge-fg: var(--color-error);
+  }
+  .tone-info {
+    --badge-bg: var(--color-info-soft);
+    --badge-fg: var(--color-info);
+  }
+</style>

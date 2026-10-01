@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label?: string;
+  icon?: string;
+  type?: string;
+  name?: string;
+  id?: string;
+  placeholder?: string;
+  autocomplete?: string;
+  required?: boolean;
+  [attr: string]: unknown;
+}
+
+const { label, icon, type = 'text', name, id, placeholder, autocomplete, required, ...rest } = Astro.props;
+---
+
+<label class="field">
+  {label && <span class="label">{label}</span>}
+  <span class="control">
+    {icon && <Icon name={icon} size={18} color="var(--color-text-muted)" />}
+    <input {type} {name} {id} {placeholder} {autocomplete} {required} {...rest} />
+  </span>
+</label>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .label {
+    font: 500 13px/1.4 var(--font-ui);
+    color: var(--color-text-secondary);
+  }
+  .control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--dur-fast),
+      box-shadow var(--dur-fast);
+  }
+  .control:focus-within {
+    border-color: var(--color-primary-border);
+    box-shadow: var(--focus-ring-input);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--color-text-primary);
+    font: 400 15px/1 var(--font-ui);
+  }
+</style>

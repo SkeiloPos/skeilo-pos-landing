@@ -1,0 +1,41 @@
+---
+import { icons } from './icons';
+
+interface Props {
+  name: string;
+  size?: number;
+  strokeWidth?: number;
+  color?: string;
+  class?: string;
+  style?: string;
+}
+
+const { name, size = 20, strokeWidth = 1.75, color = 'currentColor', class: className, style } = Astro.props;
+
+// Los nodos vienen de nuestro propio mapa de iconos (icons.ts), nunca de entrada externa
+const markup = (icons[name] ?? [])
+  .map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([key, value]) => `${key}="${value}"`).join(' ')}/>`)
+  .join('');
+---
+
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke={color}
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  style={style}
+  set:html={markup}
+/>
+
+<style>
+  .icon {
+    flex-shrink: 0;
+    display: block;
+  }
+</style>
