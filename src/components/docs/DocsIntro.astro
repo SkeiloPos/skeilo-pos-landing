@@ -1,0 +1,219 @@
+---
+import Button from '../ui/Button.astro';
+import FeatureCard from '../ui/FeatureCard.astro';
+import Icon from '../ui/Icon.astro';
+import MetricCard from '../ui/MetricCard.astro';
+import OrderCard from '../ui/OrderCard.astro';
+import { DOC_CAPABILITIES, DOC_FEATURES, docHref } from '../../data/docs';
+import { ORDER_ITEMS_MANGO, ORDER_ITEMS_TARO, SALES_SERIES } from '../../data/home';
+---
+
+<div class="intro">
+  <div class="block narrow">
+    <h1>Vende y controla tu local desde un solo lugar.</h1>
+    <p class="lead">
+      SkeiloPOS conecta caja, pedidos, inventario y reportes para negocios de bebidas frías. Esta guía te explica cómo funciona cada parte, en palabras simples.
+    </p>
+  </div>
+
+  <div class="block narrow">
+    <h2>¿Qué es SkeiloPOS?</h2>
+    <p class="body">
+      Es el sistema con el que tu equipo toma pedidos, cobra y prepara, y con el que tú ves qué se vende y qué se está acabando. Funciona en tablet, computador o celular.
+    </p>
+    <span class="list-title">Lo que puedes hacer</span>
+    <ul>
+      {
+        DOC_CAPABILITIES.map((item) => (
+          <li>
+            <span class="check" data-accent="list">
+              <Icon name="check" size={16} strokeWidth={2.25} />
+            </span>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="cards">
+    <FeatureCard icon="chart-column" title="Reportes del día" description="Ventas y productos más vendidos, al instante.">
+      <MetricCard label="Ventas de hoy" value="$1.284.000" series={SALES_SERIES} />
+    </FeatureCard>
+    <FeatureCard icon="receipt" title="Pedidos claros" description="Cada pedido llega a preparación sin errores.">
+      <OrderCard number={1051} customer="Mostrador" channel="store" items={ORDER_ITEMS_TARO} total={14000} status="preparing" payment="paid" elapsed="2 min" />
+    </FeatureCard>
+    <FeatureCard icon="qr-code" title="Pedidos por QR" description="El cliente pide y paga desde la mesa.">
+      <OrderCard number={1053} customer="Mesa 4" channel="qr" items={ORDER_ITEMS_MANGO} total={28000} status="new" payment="paid" elapsed="ahora" />
+    </FeatureCard>
+  </div>
+
+  <div class="callout">
+    <div class="callout-text">
+      <span class="callout-title">Inicio rápido</span>
+      <span class="callout-sub">Carga tu menú y cobra tu primer pedido en tres pasos.</span>
+    </div>
+    <Button iconRight="arrow-right" href="/docs/inicio">Empezar</Button>
+  </div>
+
+  <div class="modules">
+    <h2>Módulos</h2>
+    <div class="module-grid">
+      {
+        DOC_FEATURES.map((f) => (
+          <a class="module" href={docHref(f.key)}>
+            <span class="module-icon" data-accent="soft">
+              <Icon name={f.icon} size={18} strokeWidth={2} />
+            </span>
+            <span class="module-tag">{f.tag}</span>
+            <span class="module-what">{f.what}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .block {
+    display: flex;
+    flex-direction: column;
+  }
+  .narrow {
+    max-width: 640px;
+  }
+  h1 {
+    margin: 0;
+    font: 700 clamp(32px, 4.4vw, 48px) / 1.06 var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--fg-1);
+    text-wrap: balance;
+  }
+  h2 {
+    margin: 0;
+    font: 600 clamp(22px, 2.4vw, 28px) / 1.2 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--fg-1);
+  }
+  .block:first-child {
+    gap: 16px;
+  }
+  .block:nth-child(2) {
+    gap: 12px;
+  }
+  .lead {
+    margin: 0;
+    font: 400 17px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+  .body {
+    margin: 0;
+    font: 400 16px/1.65 var(--font-ui);
+    color: var(--fg-2);
+  }
+  .list-title {
+    margin-top: 8px;
+    font: 600 14px var(--font-ui);
+    color: var(--fg-1);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  li {
+    display: flex;
+    gap: 10px;
+    font: 400 15px/1.5 var(--font-ui);
+    color: var(--fg-2);
+  }
+  .check {
+    color: var(--color-primary-text);
+    padding-top: 2px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+  .callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-primary-soft);
+  }
+  .callout-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 520px;
+  }
+  .callout-title {
+    font: 600 17px var(--font-display);
+    color: var(--fg-1);
+  }
+  .callout-sub {
+    font: 400 15px/1.5 var(--font-ui);
+    color: var(--fg-2);
+  }
+  .modules {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+  .module {
+    text-align: left;
+    cursor: pointer;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    opacity: 1;
+    transition: background var(--dur-fast) var(--ease-flow);
+  }
+  .module:hover {
+    background: var(--color-surface-elevated);
+    text-decoration: none;
+    opacity: 1;
+  }
+  .module-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .module-tag {
+    font: 600 17px/1.3 var(--font-display);
+    color: var(--fg-1);
+  }
+  .module-what {
+    font: 400 14px/1.5 var(--font-ui);
+    color: var(--fg-3);
+  }
+</style>

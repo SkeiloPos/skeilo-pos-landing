@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../ui/Badge.astro';
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import DocsSidebar from './DocsSidebar.astro';
+import DocsFooter from './DocsFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Slug activo del sidebar ('' = introducción). */
+  current: string;
+  /** Texto de la insignia superior: Introducción · Empezar · Producto. */
+  badge: string;
+}
+
+const { title, description, current, badge } = Astro.props;
+---
+
+<BaseLayout {title} {description}>
+  <section data-screen-label="Documentación">
+    <div class="shell" data-rv>
+      <DocsSidebar {current} />
+      <article>
+        <div class="top">
+          <Badge tone="neutral" pill>{badge}</Badge>
+          <ThemeToggle size="sm" variant="outline" withLabel />
+        </div>
+        <slot />
+        <DocsFooter />
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section {
+    padding: clamp(12px, 2vw, 24px);
+  }
+  .shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+  article {
+    flex: 1 1 520px;
+    min-width: 0;
+    padding: clamp(20px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>

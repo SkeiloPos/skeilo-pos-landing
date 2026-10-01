@@ -1,0 +1,34 @@
+---
+import DocsLayout from '../../components/docs/DocsLayout.astro';
+import DocsIntro from '../../components/docs/DocsIntro.astro';
+import DocsQuickStart from '../../components/docs/DocsQuickStart.astro';
+import DocsFeature from '../../components/docs/DocsFeature.astro';
+import { DOC_FEATURES } from '../../data/docs';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: undefined }, props: { kind: 'intro' as const } },
+    { params: { slug: 'inicio' }, props: { kind: 'inicio' as const } },
+    ...DOC_FEATURES.map((feature) => ({
+      params: { slug: feature.key },
+      props: { kind: 'feature' as const, feature },
+    })),
+  ];
+}
+
+const props = Astro.props;
+const current = props.kind === 'intro' ? '' : props.kind === 'inicio' ? 'inicio' : props.feature.key;
+const badge = props.kind === 'intro' ? 'Introducción' : props.kind === 'inicio' ? 'Empezar' : 'Producto';
+const title =
+  props.kind === 'intro' ? 'Documentación' : props.kind === 'inicio' ? 'Inicio rápido' : props.feature.tag;
+const description =
+  props.kind === 'feature'
+    ? `${props.feature.title} ${props.feature.what}`
+    : 'Guía de SkeiloPOS: cómo funciona cada parte del POS, los pedidos, el inventario y los reportes, en palabras simples.';
+---
+
+<DocsLayout title={`${title} — SkeiloPOS`} {description} {current} {badge}>
+  {props.kind === 'intro' && <DocsIntro />}
+  {props.kind === 'inicio' && <DocsQuickStart />}
+  {props.kind === 'feature' && <DocsFeature feature={props.feature} />}
+</DocsLayout>

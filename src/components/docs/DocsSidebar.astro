@@ -1,0 +1,140 @@
+---
+import Icon from '../ui/Icon.astro';
+import Input from '../ui/Input.astro';
+import { DOC_NAV_GROUPS, docHref } from '../../data/docs';
+
+interface Props {
+  /** Slug del documento activo ('' = introducción). */
+  current: string;
+}
+
+const { current } = Astro.props;
+---
+
+<aside aria-label="Navegación de la documentación">
+  <Input icon="search" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" data-doc-search />
+  <nav>
+    {
+      DOC_NAV_GROUPS.map((group) => (
+        <div class="group" data-doc-group>
+          <span class="eyebrow group-label">{group.label}</span>
+          {group.items.map((item) => (
+            <a
+              class="item"
+              href={docHref(item.slug)}
+              aria-current={item.slug === current ? 'page' : undefined}
+              data-doc-item
+              data-label={item.label.toLowerCase()}
+            >
+              <Icon name={item.icon} size={18} />
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </div>
+      ))
+    }
+    <span class="empty" data-doc-empty hidden>Sin resultados.</span>
+  </nav>
+</aside>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('[data-doc-search]');
+  const groups = document.querySelectorAll<HTMLElement>('[data-doc-group]');
+  const empty = document.querySelector<HTMLElement>('[data-doc-empty]');
+
+  search?.addEventListener('input', () => {
+    const q = search.value.toLowerCase().trim();
+    let visibleGroups = 0;
+    groups.forEach((group) => {
+      let visible = 0;
+      group.querySelectorAll<HTMLElement>('[data-doc-item]').forEach((item) => {
+        const show = !q || (item.dataset.label ?? '').includes(q);
+        item.hidden = !show;
+        if (show) visible++;
+      });
+      group.hidden = visible === 0;
+      if (visible) visibleGroups++;
+    });
+    if (empty) empty.hidden = visibleGroups > 0;
+  });
+</script>
+
+<style>
+  aside {
+    flex: 0 0 272px;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-right: 1px solid var(--line);
+    background: var(--color-surface-soft);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .group[hidden],
+  .item[hidden],
+  .empty[hidden] {
+    display: none;
+  }
+  .group-label {
+    padding: 0 10px 6px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: left;
+    font: 500 14px var(--font-ui);
+    background: transparent;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    opacity: 1;
+    transition: background var(--dur-fast) var(--ease-flow);
+  }
+  .item > span {
+    flex: 1;
+  }
+  .item[aria-current='page'] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    box-shadow: inset 3px 0 0 var(--color-primary-border);
+  }
+  .item:hover {
+    background: var(--overlay-hover);
+    text-decoration: none;
+    opacity: 1;
+  }
+  .item[aria-current='page']:hover {
+    color: var(--color-primary-text);
+  }
+  .item:not([aria-current='page']):hover {
+    color: var(--color-text-secondary);
+  }
+  .empty {
+    padding: 0 10px;
+    font: 400 14px var(--font-ui);
+    color: var(--fg-3);
+  }
+
+  @media (max-width: 879px) {
+    aside {
+      flex-basis: 100%;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

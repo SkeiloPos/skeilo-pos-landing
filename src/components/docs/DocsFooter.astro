@@ -1,0 +1,121 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<div class="vote">
+  <span class="question">¿Te sirvió esta página?</span>
+  <div class="buttons" data-vote-buttons>
+    <Button variant="outline" size="sm" icon="thumbs-up" data-vote="yes">Sí</Button>
+    <Button variant="outline" size="sm" icon="thumbs-down" data-vote="no">No</Button>
+  </div>
+  <span class="thanks" role="status" data-vote-thanks hidden>Gracias por tu opinión.</span>
+</div>
+
+<div class="help">
+  <h2>¿Necesitas ayuda?</h2>
+  <div class="help-grid">
+    <a class="help-card" href="/#contacto">
+      <span class="help-icon"><Icon name="life-buoy" size={22} /></span>
+      <span class="help-text">
+        <span class="help-title">Escribir a soporte</span>
+        <span class="help-sub">Cuéntanos qué necesitas y te respondemos.</span>
+      </span>
+    </a>
+    <a class="help-card" href="/#contacto">
+      <span class="help-icon"><Icon name="calendar" size={22} /></span>
+      <span class="help-text">
+        <span class="help-title">Agendar una demo</span>
+        <span class="help-sub">Mira SkeiloPOS funcionando con tu menú.</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelector<HTMLElement>('[data-vote-buttons]');
+  const thanks = document.querySelector<HTMLElement>('[data-vote-thanks]');
+
+  buttons?.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-vote]')) return;
+    buttons.hidden = true;
+    if (thanks) thanks.hidden = false;
+  });
+</script>
+
+<style>
+  .vote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .question {
+    font: 400 14px var(--font-ui);
+    color: var(--fg-3);
+  }
+  .buttons {
+    display: flex;
+    gap: 8px;
+  }
+  .buttons[hidden],
+  .thanks[hidden] {
+    display: none;
+  }
+  .thanks {
+    font: 500 14px var(--font-ui);
+    color: var(--color-primary-text);
+  }
+  .help {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h2 {
+    margin: 0;
+    font: 600 clamp(22px, 2.4vw, 28px) / 1.2 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--fg-1);
+  }
+  .help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+  .help-card {
+    text-align: left;
+    cursor: pointer;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-decoration: none;
+    opacity: 1;
+  }
+  .help-card:hover {
+    background: var(--color-surface-elevated);
+    text-decoration: none;
+    opacity: 1;
+  }
+  .help-icon {
+    color: var(--color-primary-text);
+  }
+  .help-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .help-title {
+    font: 600 16px var(--font-ui);
+    color: var(--fg-1);
+  }
+  .help-sub {
+    font: 400 14px/1.5 var(--font-ui);
+    color: var(--fg-3);
+  }
+</style>
