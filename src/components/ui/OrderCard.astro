@@ -1,0 +1,162 @@
+---
+import Icon from './Icon.astro';
+import StatusBadge from './StatusBadge.astro';
+import { formatCOP } from '../../data/format';
+
+interface OrderItem {
+  qty: number;
+  name: string;
+  note?: string;
+}
+
+interface Props {
+  number: number | string;
+  customer: string;
+  channel?: 'qr' | 'delivery' | 'store';
+  items: OrderItem[];
+  total: number;
+  status?: 'new' | 'preparing' | 'ready' | 'completed' | 'cancelled';
+  payment?: string;
+  elapsed?: string;
+}
+
+const { number, customer, channel, items, total, status = 'new', payment = 'pending', elapsed } = Astro.props;
+const channelIcon = channel === 'qr' ? 'qr-code' : channel === 'delivery' ? 'bike' : 'store';
+---
+
+<div class={`order edge-${status}`}>
+  <div class="top">
+    <div>
+      <div class="number">#{number}</div>
+      <div class="customer">
+        {channel && <Icon name={channelIcon} size={14} />}
+        {customer}
+      </div>
+    </div>
+    <StatusBadge status={status} />
+  </div>
+  <ul>
+    {
+      items.map((it) => (
+        <li>
+          <span class="qty">{it.qty}×</span>
+          <span class="item">
+            {it.name}
+            {it.note && <span class="note"> · {it.note}</span>}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="foot">
+    <div class="foot-left">
+      <StatusBadge status={payment} />
+      {
+        elapsed && (
+          <span class="elapsed">
+            <Icon name="clock" size={13} />
+            {elapsed}
+          </span>
+        )
+      }
+    </div>
+    <span class="total">{formatCOP(total)}</span>
+  </div>
+</div>
+
+<style>
+  .order {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--edge);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .edge-new {
+    --edge: var(--color-secondary);
+  }
+  .edge-preparing {
+    --edge: var(--color-warning);
+  }
+  .edge-ready {
+    --edge: var(--color-primary-border);
+  }
+  .edge-completed {
+    --edge: var(--color-border);
+    opacity: 0.72;
+  }
+  .edge-cancelled {
+    --edge: var(--color-error);
+    opacity: 0.72;
+  }
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .number {
+    font: 700 18px/1.2 var(--font-number);
+    color: var(--color-text-primary);
+  }
+  .customer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: 400 13px/1.5 var(--font-ui);
+    color: var(--color-text-muted);
+    margin-top: 2px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  li {
+    display: flex;
+    gap: 8px;
+    font: 400 14px/1.4 var(--font-ui);
+    color: var(--color-text-secondary);
+  }
+  .qty {
+    font: 600 14px var(--font-number);
+    color: var(--color-text-primary);
+    min-width: 22px;
+  }
+  .item {
+    flex: 1;
+  }
+  .note {
+    color: var(--color-text-muted);
+  }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+  }
+  .foot-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .elapsed {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 500 12px var(--font-ui);
+    color: var(--color-text-muted);
+  }
+  .total {
+    font: 700 18px/1 var(--font-number);
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

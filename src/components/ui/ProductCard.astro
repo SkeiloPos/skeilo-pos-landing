@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import { formatCOP } from '../../data/format';
+
+interface Props {
+  name: string;
+  price: number;
+  category?: string;
+  icon?: string;
+  qty?: number;
+}
+
+const { name, price, category, icon = 'cup-soda', qty = 0 } = Astro.props;
+const selected = qty > 0;
+---
+
+<div class:list={['product', { selected }]}>
+  <div class="thumb">
+    <Icon name={icon} size={32} strokeWidth={1.5} color="var(--color-text-muted)" />
+  </div>
+  <div class="info">
+    <div class="name">{name}</div>
+    <div class="meta">
+      <span class="price">{formatCOP(price)}</span>
+      {category && <span class="cat">{category}</span>}
+    </div>
+  </div>
+  {selected && <span class="qty">{qty}</span>}
+</div>
+
+<style>
+  .product {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0;
+    min-height: 156px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .selected {
+    border-color: var(--color-primary-border);
+  }
+  .thumb {
+    height: 84px;
+    background: var(--color-surface-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .info {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  .name {
+    font: 600 14px/1.3 var(--font-ui);
+    color: var(--color-text-primary);
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .price {
+    font: 600 16px/1.2 var(--font-number);
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .cat {
+    font: 500 11px var(--font-ui);
+    color: var(--color-text-muted);
+  }
+  .qty {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: 700 12px/24px var(--font-number);
+    text-align: center;
+  }
+</style>

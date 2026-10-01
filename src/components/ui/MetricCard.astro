@@ -1,0 +1,83 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  period?: string;
+  series?: number[];
+  seriesColor?: string;
+}
+
+const { label, value, period, series, seriesColor = 'var(--color-primary-border)' } = Astro.props;
+
+// Sparkline: normaliza la serie a un viewBox de 100×30
+let path: string | null = null;
+if (series && series.length > 1) {
+  const max = Math.max(...series);
+  const min = Math.min(...series);
+  const range = max - min || 1;
+  path = series.map((v, i) => `${i ? 'L' : 'M'}${(i / (series.length - 1)) * 100},${28 - ((v - min) / range) * 26}`).join(' ');
+}
+---
+
+<div class="metric">
+  <div class="head">
+    <span class="label">{label}</span>
+    {period && <span class="period">{period}</span>}
+  </div>
+  <div class="value">{value}</div>
+  <div class="foot">
+    {
+      path && (
+        <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+          <path d={path} fill="none" stroke={seriesColor} stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+        </svg>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .metric {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .label {
+    font: 500 12px/1.4 var(--font-ui);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .period {
+    font: 400 12px var(--font-ui);
+    color: var(--color-text-subtle);
+  }
+  .value {
+    font: 700 32px/1.05 var(--font-number);
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  svg {
+    width: 96px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+</style>

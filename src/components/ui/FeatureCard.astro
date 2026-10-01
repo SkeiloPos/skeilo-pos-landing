@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon?: string;
+  title: string;
+  description?: string;
+  tone?: 'lime' | 'violet';
+}
+
+const { icon, title, description, tone = 'lime' } = Astro.props;
+const hasPreview = Astro.slots.has('default');
+const iconColor = tone === 'violet' ? 'var(--color-secondary-text)' : 'var(--color-primary-text)';
+---
+
+<div class="card">
+  <div class="body">
+    {
+      icon && (
+        <span class:list={['icon-box', tone]} data-accent={tone === 'lime' ? 'soft' : undefined}>
+          <Icon name={icon} size={18} color={iconColor} strokeWidth={2} />
+        </span>
+      )
+    }
+    <div class="title">{title}</div>
+    {description && <div class="desc">{description}</div>}
+  </div>
+  {
+    hasPreview && (
+      <div class="preview-wrap">
+        <div class="preview">
+          <slot />
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-box.lime {
+    background: var(--color-primary-soft);
+  }
+  .icon-box.violet {
+    background: var(--color-secondary-soft);
+  }
+  .title {
+    font: 600 20px/1.35 var(--font-display);
+    color: var(--color-text-primary);
+  }
+  .desc {
+    font: 400 15px/1.5 var(--font-ui);
+    color: var(--color-text-muted);
+  }
+  .preview-wrap {
+    margin-top: auto;
+    padding: 0 24px 24px;
+  }
+  .preview {
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+  }
+</style>
