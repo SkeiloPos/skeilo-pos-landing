@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import local from '../../assets/photos/local.png';
+---
+
+<section data-screen-label="Nosotros · Foto">
+  <div class="frame">
+    <Image
+      src={local}
+      alt="Mostrador de una heladería con tablet POS"
+      widths={[640, 1024, 1200]}
+      sizes="(min-width: 1344px) 1280px, 100vw"
+      quality={85}
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 0 clamp(20px, 4vw, 32px) clamp(48px, 6vw, 72px);
+  }
+  .frame {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .frame :global(img) {
+    width: 100%;
+    height: clamp(240px, 36vw, 460px);
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--line);
+    display: block;
+  }
+</style>
