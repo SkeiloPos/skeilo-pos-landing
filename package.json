@@ -16,5 +16,13 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "skillsConfig": {
+    "agents": [
+      "claude-code"
+    ],
+    "repositories": [
+      "incluud/astro-agent-skills"
+    ]
   }
 }
