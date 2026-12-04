@@ -65,8 +65,8 @@ export const DOC_FEATURES: DocFeature[] = [
     change: "Sabes qué reponer, qué promocionar y cuándo reforzar el equipo.",
   },
   {
-    key: "equipo",
-    tag: "Equipo y permisos",
+    key: "usuarios",
+    tag: "Usuarios",
     icon: "users",
     title: "Cada persona ve lo que necesita. Nada más.",
     what: "Usuarios con roles: caja, preparación, administración.",
@@ -99,7 +99,22 @@ export interface DocNavItem {
   slug: string;
   label: string;
   icon: string;
+  /** Se muestra como subpágina, indentada bajo su módulo. */
+  indent?: boolean;
 }
+
+/** Subpáginas de un módulo: flujos concretos que no caben en la tabla qué/por qué/qué cambia. */
+export interface DocSubpage {
+  /** key del DocFeature al que pertenece. */
+  parent: string;
+  /** Slug completo bajo /docs, p. ej. 'pos/checkout-cocina'. */
+  slug: string;
+  label: string;
+}
+
+export const DOC_SUBPAGES: DocSubpage[] = [
+  { parent: 'pos', slug: 'pos/checkout-cocina', label: 'Checkout → cocina' },
+];
 
 export const DOC_NAV_GROUPS: { label: string; items: DocNavItem[] }[] = [
   {
@@ -111,7 +126,15 @@ export const DOC_NAV_GROUPS: { label: string; items: DocNavItem[] }[] = [
   },
   {
     label: 'Producto',
-    items: DOC_FEATURES.map((f) => ({ slug: f.key, label: f.tag, icon: f.icon })),
+    items: DOC_FEATURES.flatMap((f) => [
+      { slug: f.key, label: f.tag, icon: f.icon },
+      ...DOC_SUBPAGES.filter((s) => s.parent === f.key).map((s) => ({
+        slug: s.slug,
+        label: s.label,
+        icon: 'arrow-right',
+        indent: true,
+      })),
+    ]),
   },
 ];
 

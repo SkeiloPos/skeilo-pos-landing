@@ -3,7 +3,9 @@ import DocsLayout from '../../components/docs/DocsLayout.astro';
 import DocsIntro from '../../components/docs/DocsIntro.astro';
 import DocsQuickStart from '../../components/docs/DocsQuickStart.astro';
 import DocsFeature from '../../components/docs/DocsFeature.astro';
-import { DOC_FEATURES } from '../../data/docs';
+import DocsUsuarios from '../../components/docs/DocsUsuarios.astro';
+import DocsPosCheckoutCocina from '../../components/docs/DocsPosCheckoutCocina.astro';
+import { DOC_FEATURES, DOC_SUBPAGES } from '../../data/docs';
 
 export function getStaticPaths() {
   return [
@@ -13,22 +15,47 @@ export function getStaticPaths() {
       params: { slug: feature.key },
       props: { kind: 'feature' as const, feature },
     })),
+    ...DOC_SUBPAGES.map((subpage) => ({
+      params: { slug: subpage.slug },
+      props: {
+        kind: 'subpage' as const,
+        subpage,
+        feature: DOC_FEATURES.find((f) => f.key === subpage.parent)!,
+      },
+    })),
   ];
 }
 
 const props = Astro.props;
-const current = props.kind === 'intro' ? '' : props.kind === 'inicio' ? 'inicio' : props.feature.key;
+const current =
+  props.kind === 'intro'
+    ? ''
+    : props.kind === 'inicio'
+      ? 'inicio'
+      : props.kind === 'subpage'
+        ? props.subpage.slug
+        : props.feature.key;
 const badge = props.kind === 'intro' ? 'Introducción' : props.kind === 'inicio' ? 'Empezar' : 'Producto';
 const title =
-  props.kind === 'intro' ? 'Documentación' : props.kind === 'inicio' ? 'Inicio rápido' : props.feature.tag;
+  props.kind === 'intro'
+    ? 'Documentación'
+    : props.kind === 'inicio'
+      ? 'Inicio rápido'
+      : props.kind === 'subpage'
+        ? props.subpage.label
+        : props.feature.tag;
 const description =
   props.kind === 'feature'
     ? `${props.feature.title} ${props.feature.what}`
-    : 'Guía de SkeiloPOS: cómo funciona cada parte del POS, los pedidos, el inventario y los reportes, en palabras simples.';
+    : props.kind === 'subpage'
+      ? 'Cobra un pedido de mesa y envíalo a cocina: el flujo completo, paso a paso.'
+      : 'Guía de SkeiloPOS: cómo funciona cada parte del POS, los pedidos, el inventario y los reportes, en palabras simples.';
 ---
 
 <DocsLayout title={`${title} — SkeiloPOS`} {description} {current} {badge}>
   {props.kind === 'intro' && <DocsIntro />}
   {props.kind === 'inicio' && <DocsQuickStart />}
-  {props.kind === 'feature' && <DocsFeature feature={props.feature} />}
+  {props.kind === 'feature' && props.feature.key === 'usuarios' && <DocsUsuarios feature={props.feature} />}
+  {props.kind === 'feature' && props.feature.key !== 'usuarios' && <DocsFeature feature={props.feature} />}
+  {props.kind === 'subpage' && props.subpage.slug === 'pos/checkout-cocina' && <DocsPosCheckoutCocina />}
 </DocsLayout>

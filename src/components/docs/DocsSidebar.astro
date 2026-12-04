@@ -20,13 +20,13 @@ const { current } = Astro.props;
           <span class="eyebrow group-label">{group.label}</span>
           {group.items.map((item) => (
             <a
-              class="item"
+              class:list={['item', { sub: item.indent }]}
               href={docHref(item.slug)}
               aria-current={item.slug === current ? 'page' : undefined}
               data-doc-item
               data-label={item.label.toLowerCase()}
             >
-              <Icon name={item.icon} size={18} />
+              <Icon name={item.icon} size={item.indent ? 14 : 18} />
               <span>{item.label}</span>
             </a>
           ))}
@@ -107,6 +107,12 @@ const { current } = Astro.props;
   }
   .item > span {
     flex: 1;
+  }
+  .item.sub {
+    margin-left: 16px;
+    min-height: 32px;
+    font-size: 13px;
+    color: var(--fg-3);
   }
   .item[aria-current='page'] {
     background: var(--color-primary-soft);
