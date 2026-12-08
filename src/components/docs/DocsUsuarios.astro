@@ -1,0 +1,221 @@
+---
+import { Image } from 'astro:assets';
+import type { DocFeature } from '../../data/docs';
+import lista from '../../assets/docs/usuarios/lista.webp';
+import invitar from '../../assets/docs/usuarios/invitar.webp';
+import invitarRoles from '../../assets/docs/usuarios/invitar-roles.webp';
+import cambiarRol from '../../assets/docs/usuarios/cambiar-rol.webp';
+import cambiarRolOpciones from '../../assets/docs/usuarios/cambiar-rol-opciones.webp';
+import rolesBadges from '../../assets/docs/usuarios/roles-badges.webp';
+
+interface Props {
+  feature: DocFeature;
+}
+
+const { feature } = Astro.props;
+---
+
+<div class="usuarios">
+  <h1>{feature.tag}</h1>
+  <p class="title">{feature.title}</p>
+  <div class="table">
+    <div class="row">
+      <span class="label">Qué hace</span>
+      <span class="value">{feature.what}</span>
+    </div>
+    <div class="row">
+      <span class="label">Por qué importa</span>
+      <span class="value">{feature.why}</span>
+    </div>
+    <div class="row highlight">
+      <span class="label">Qué cambia</span>
+      <span class="value">{feature.change}</span>
+    </div>
+  </div>
+
+  <div class="steps">
+    <section class="step">
+      <span class="step-n">1</span>
+      <div class="step-body">
+        <h2>La lista de tu equipo</h2>
+        <p>
+          Desde «Usuarios» ves a todo el personal del tenant: nombre, correo, rol, si está activo y las acciones disponibles para cada uno. El botón «Agregar usuario», arriba a la derecha, abre la invitación.
+        </p>
+        <figure class="wide">
+          <Image src={lista} alt="Lista de usuarios con nombre, correo, rol y estado, y acciones para cambiar rol o desactivar" quality={90} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">2</span>
+      <div class="step-body">
+        <h2>Invitar a alguien nuevo</h2>
+        <p>
+          Escribe el correo de la persona y elige su rol. SkeiloPOS le envía un enlace de acceso con una contraseña temporal, para que entre y la cambie en su primer ingreso.
+        </p>
+        <figure class="narrow">
+          <Image src={invitar} alt="Formulario para invitar un usuario con campo de correo y selector de rol" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">3</span>
+      <div class="step-body">
+        <h2>Un rol para cada función</h2>
+        <p>
+          Admin, Cajero, Mesero o Cocina. El rol decide qué pantallas y qué acciones ve esa persona apenas entra, así que elige el que corresponde a su trabajo real en el local.
+        </p>
+        <figure class="narrow small">
+          <Image src={invitarRoles} alt="Lista desplegable con los roles disponibles: Admin, Cajero, Mesero y Cocina" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">4</span>
+      <div class="step-body">
+        <h2>Cambiar el rol de alguien que ya está dentro</h2>
+        <p>
+          Si una persona cambia de función, no hace falta invitarla de nuevo: con «Cambiar rol», desde la lista, abres este modal con su nombre y correo y ajustas su acceso al instante.
+        </p>
+        <figure class="narrow">
+          <Image src={cambiarRol} alt="Modal de cambiar rol mostrando el usuario y un selector con el rol actual" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">5</span>
+      <div class="step-body">
+        <h2>El mismo selector, para corregir</h2>
+        <p>
+          El selector siempre muestra las cuatro opciones. Eliges la nueva y guardas: el cambio aplica de inmediato, sin que la persona tenga que salir ni volver a entrar.
+        </p>
+        <figure class="narrow small">
+          <Image src={cambiarRolOpciones} alt="Selector de rol abierto dentro del modal de cambiar rol" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">6</span>
+      <div class="step-body">
+        <h2>Los roles, de un vistazo</h2>
+        <p>
+          Cada rol tiene su propio color de insignia en la lista. Así identificas de un vistazo quién es quién, sin tener que leer fila por fila.
+        </p>
+        <figure class="narrow small">
+          <Image src={rolesBadges} alt="Insignias de colores para los roles Admin, Cocina, Cajero y Mesero" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .usuarios {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 720px;
+  }
+  h1 {
+    margin: 0;
+    font: 700 clamp(32px, 4.4vw, 48px) / 1.06 var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--fg-1);
+  }
+  .title {
+    margin: 0;
+    font: 600 clamp(20px, 2.2vw, 26px) / 1.3 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--fg-2);
+    text-wrap: pretty;
+  }
+  .table {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .label {
+    font: 500 12px/1.4 var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-3);
+  }
+  .value {
+    font: 400 16px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+  .highlight .label {
+    color: var(--color-primary-text);
+  }
+  .highlight .value {
+    color: var(--fg-1);
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+  }
+  .step-n {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    font: 600 13px/1 var(--font-ui);
+  }
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  h2 {
+    margin: 0;
+    font: 600 18px/1.3 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--fg-1);
+  }
+  .step-body p {
+    margin: 0;
+    font: 400 15px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+  figure {
+    margin: 4px 0 0;
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-soft);
+  }
+  figure.narrow :global(img) {
+    max-width: 420px;
+  }
+  figure.small :global(img) {
+    max-width: 320px;
+  }
+</style>

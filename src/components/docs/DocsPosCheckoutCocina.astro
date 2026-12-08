@@ -1,0 +1,246 @@
+---
+import { Image } from 'astro:assets';
+import mesas from '../../assets/docs/pos-checkout-cocina/mesas.webp';
+import nuevaOrden from '../../assets/docs/pos-checkout-cocina/nueva-orden.webp';
+import productoModal from '../../assets/docs/pos-checkout-cocina/producto-modal.webp';
+import ordenConItem from '../../assets/docs/pos-checkout-cocina/orden-con-item.webp';
+import cobrarPedido from '../../assets/docs/pos-checkout-cocina/cobrar-pedido.webp';
+import metodoPago from '../../assets/docs/pos-checkout-cocina/metodo-pago.webp';
+import efectivo from '../../assets/docs/pos-checkout-cocina/efectivo.webp';
+import mesaPagada from '../../assets/docs/pos-checkout-cocina/mesa-pagada.webp';
+import enviarCocina from '../../assets/docs/pos-checkout-cocina/enviar-cocina.webp';
+import sinPreparar from '../../assets/docs/pos-checkout-cocina/sin-preparar.webp';
+---
+
+<div class="flow">
+  <span class="eyebrow">POS y cobro</span>
+  <h1>Checkout → cocina</h1>
+  <p class="title">De la mesa vacía al ticket en preparación, sin salir del flujo.</p>
+  <p class="lead">
+    Este es el camino completo de un pedido: se abre una mesa, se arma la orden, se cobra y, solo entonces, se envía a cocina. Nada llega a preparación sin estar ya facturado.
+  </p>
+
+  <div class="steps">
+    <section class="step">
+      <span class="step-n">1</span>
+      <div class="step-body">
+        <h2>Elige la mesa</h2>
+        <p>
+          El terminal muestra todas las mesas con su estado: libres, con comanda o cobradas. Para empezar un pedido, toca «Crear pedido nuevo» o directamente una mesa libre.
+        </p>
+        <figure class="wide">
+          <Image src={mesas} alt="Terminal de mesas con Mesa 1, Mesa 2 y Mesa 3 libres" quality={90} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">2</span>
+      <div class="step-body">
+        <h2>Arma la orden</h2>
+        <p>
+          Se abre el catálogo a la izquierda y el resumen de la orden a la derecha, ya con la mesa asignada. Busca el producto o filtra por categoría y toca «+» para agregarlo.
+        </p>
+        <figure class="wide">
+          <Image src={nuevaOrden} alt="Pantalla de nueva orden con catálogo de productos y resumen del pedido para Mesa 1" quality={90} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">3</span>
+      <div class="step-body">
+        <h2>Presentación, toppings y cantidad</h2>
+        <p>
+          Si el producto tiene variantes, se abre este modal: tamaño, adiciones opcionales y cantidad. El precio se actualiza solo según lo que elijas.
+        </p>
+        <figure class="narrow">
+          <Image src={productoModal} alt="Modal de Fresa boom con presentación, toppings y cantidad antes de agregar a la orden" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">4</span>
+      <div class="step-body">
+        <h2>Revisa y crea el pedido</h2>
+        <p>
+          Cada producto agregado queda en la lista con su precio, listo para editar o quitar. Cuando el pedido está completo, «Crear pedido» lo deja registrado en la mesa.
+        </p>
+        <figure class="narrow">
+          <Image src={ordenConItem} alt="Resumen de la orden con un producto agregado y el total calculado" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">5</span>
+      <div class="step-body">
+        <h2>Abre el cobro</h2>
+        <p>
+          El pedido queda «Pendiente» y «No pagado». A la derecha, el panel de cobro ya trae el total y pide el método de pago antes de seguir.
+        </p>
+        <figure class="wide">
+          <Image src={cobrarPedido} alt="Pantalla de pedido de la mesa con el panel de cobrar pedido antes de elegir el método de pago" quality={90} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">6</span>
+      <div class="step-body">
+        <h2>Elige el método de pago</h2>
+        <p>
+          Efectivo, Nequi o cualquier otro método configurado. Puedes incluso dividir el cobro entre varios métodos con «Agregar otro método».
+        </p>
+        <figure class="narrow small">
+          <Image src={metodoPago} alt="Lista desplegable con los métodos de pago: Efectivo y Nequi" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">7</span>
+      <div class="step-body">
+        <h2>Cobra</h2>
+        <p>
+          Con efectivo, escribe con cuánto paga el cliente o usa los atajos de billetes: el sistema calcula el cambio solo. «Cobrar» cierra el pago.
+        </p>
+        <figure class="narrow">
+          <Image src={efectivo} alt="Panel de cobro en efectivo con el monto recibido, atajos de billetes y el botón Cobrar" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">8</span>
+      <div class="step-body">
+        <h2>Ya está pagado, falta cocina</h2>
+        <p>
+          La mesa pasa a «Pagado», pero el producto sigue sin pasar a preparación. Recién aquí aparece «Enviar a cocina»: el cobro y la preparación son pasos separados.
+        </p>
+        <figure class="wide">
+          <Image src={mesaPagada} alt="Pedido de la mesa ya pagado con la cuenta liquidada y el botón Enviar a cocina" quality={90} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">9</span>
+      <div class="step-body">
+        <h2>Envíalo a cocina</h2>
+        <p>
+          Un toque en «Enviar a cocina» traslada el pedido a preparación. Hasta ese momento, cocina no sabe nada de este pedido.
+        </p>
+        <figure class="strip">
+          <Image src={enviarCocina} alt="Encabezado del pedido pagado con el botón Enviar a cocina" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="step-n">10</span>
+      <div class="step-body">
+        <h2>Entra a la cola de cocina</h2>
+        <p>
+          El pedido queda marcado «Sin preparar»: ya está en la pantalla de cocina, esperando que alguien lo tome. De ahí en adelante, el módulo de Cocina lleva el control de la preparación.
+        </p>
+        <figure class="strip">
+          <Image src={sinPreparar} alt="Pedido con las insignias Pendiente, Pagado y Sin preparar, ya en la cola de cocina" quality={92} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 720px;
+  }
+  .eyebrow {
+    font: 500 12px/1.4 var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary-text);
+  }
+  h1 {
+    margin: 0;
+    font: 700 clamp(32px, 4.4vw, 48px) / 1.06 var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--fg-1);
+  }
+  .title {
+    margin: 4px 0 0;
+    font: 600 clamp(20px, 2.2vw, 26px) / 1.3 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--fg-2);
+    text-wrap: pretty;
+  }
+  .lead {
+    margin: 8px 0 24px;
+    font: 400 16px/1.65 var(--font-ui);
+    color: var(--fg-3);
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+  }
+  .step-n {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    font: 600 13px/1 var(--font-ui);
+  }
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  h2 {
+    margin: 0;
+    font: 600 18px/1.3 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--fg-1);
+  }
+  .step-body p {
+    margin: 0;
+    font: 400 15px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+  figure {
+    margin: 4px 0 0;
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-soft);
+  }
+  figure.narrow :global(img) {
+    max-width: 420px;
+  }
+  figure.small :global(img) {
+    max-width: 320px;
+  }
+  figure.strip :global(img) {
+    max-width: 520px;
+  }
+</style>
