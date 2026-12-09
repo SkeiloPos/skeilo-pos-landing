@@ -112,6 +112,12 @@ export interface DocFigure {
   size: 'wide' | 'medium' | 'narrow';
 }
 
+/** Término del glosario «Antes de empezar» de una guía de módulo. */
+export interface DocConcept {
+  term: string;
+  text: string;
+}
+
 /** Un paso numerado de un flujo: texto plano, reglas destacadas, enlace opcional y captura opcional. */
 export interface DocStep {
   title: string;
