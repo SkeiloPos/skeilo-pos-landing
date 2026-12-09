@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 /** Módulos del producto: alimentan el sidebar, la grilla «Módulos» y las páginas /docs/[módulo]. */
 export interface DocFeature {
   key: string;
@@ -102,6 +104,32 @@ export const DOC_CAPABILITIES = [
   'Ver ventas y productos más vendidos en tiempo real.',
   'Dar a cada persona del equipo el acceso que necesita.',
 ];
+
+/** Captura de pantalla de un paso. `size` fija el ancho máximo en la página (wide = columna completa). */
+export interface DocFigure {
+  src: ImageMetadata;
+  alt: string;
+  size: 'wide' | 'medium' | 'narrow';
+}
+
+/** Un paso numerado de un flujo: texto plano, reglas destacadas, enlace opcional y captura opcional. */
+export interface DocStep {
+  title: string;
+  body: string[];
+  /** Reglas del sistema que conviene resaltar (se muestran en un recuadro). */
+  notes?: string[];
+  link?: { href: string; label: string };
+  figure?: DocFigure;
+}
+
+/** Tramo de un flujo: agrupa pasos que responden a una misma pregunta («¿cómo abro el turno?»). */
+export interface DocPhase {
+  /** Ancla de la sección dentro de la página (p. ej. `/docs/cajas#abrir-turno`). */
+  id: string;
+  title: string;
+  intro?: string;
+  steps: DocStep[];
+}
 
 export interface DocNavItem {
   /** Segmento de URL bajo /docs ('' = introducción). */
