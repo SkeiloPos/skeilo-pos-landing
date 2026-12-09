@@ -5,6 +5,7 @@ import DocsQuickStart from '../../components/docs/DocsQuickStart.astro';
 import DocsFeature from '../../components/docs/DocsFeature.astro';
 import DocsUsuarios from '../../components/docs/DocsUsuarios.astro';
 import DocsCajas from '../../components/docs/DocsCajas.astro';
+import DocsCategorias from '../../components/docs/DocsCategorias.astro';
 import DocsPosCheckoutCocina from '../../components/docs/DocsPosCheckoutCocina.astro';
 import { DOC_FEATURES, DOC_SUBPAGES } from '../../data/docs';
 
@@ -12,6 +13,7 @@ import { DOC_FEATURES, DOC_SUBPAGES } from '../../data/docs';
 const featurePages: Partial<Record<string, typeof DocsFeature>> = {
   usuarios: DocsUsuarios,
   cajas: DocsCajas,
+  categorias: DocsCategorias,
 };
 
 export function getStaticPaths() {
