@@ -49,6 +49,15 @@ export const DOC_FEATURES: DocFeature[] = [
     change: "Compras a tiempo, con alertas de stock bajo antes del problema.",
   },
   {
+    key: "categorias",
+    tag: "Categorías",
+    icon: "tags",
+    title: "Un menú ordenado se encuentra rápido, en caja y en la mesa.",
+    what: "Agrupa tus productos en categorías, define en qué orden aparecen y decide cuáles puede ver el cliente en el menú QR.",
+    why: "Un menú sin orden hace perder tiempo en caja y confunde a quien pide desde el celular.",
+    change: "Cada producto tiene su lugar y tú controlas qué categorías se pueden pedir por QR.",
+  },
+  {
     key: "promos",
     tag: "Promociones",
     icon: "tag",
