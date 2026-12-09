@@ -1,0 +1,82 @@
+---
+import type { DocFeature } from '../../data/docs';
+import { CAJAS_CONCEPTS, CAJAS_PHASES } from '../../data/docs-cajas';
+import DocsFeature from './DocsFeature.astro';
+import DocsSteps from './DocsSteps.astro';
+
+interface Props {
+  feature: DocFeature;
+}
+
+const { feature } = Astro.props;
+---
+
+<div class="cajas">
+  <DocsFeature {feature} />
+
+  <section class="concepts" aria-labelledby="conceptos">
+    <h2 id="conceptos">Antes de empezar</h2>
+    <dl>
+      {
+        CAJAS_CONCEPTS.map(({ term, text }) => (
+          <div class="row">
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <DocsSteps phases={CAJAS_PHASES} />
+</div>
+
+<style>
+  .cajas {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 720px;
+  }
+  .concepts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h2 {
+    margin: 0;
+    font: 600 clamp(22px, 2.4vw, 28px) / 1.2 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--fg-1);
+  }
+  dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    font: 500 12px/1.4 var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-3);
+  }
+  dd {
+    margin: 0;
+    font: 400 15px/1.6 var(--font-ui);
+    color: var(--fg-2);
+  }
+  @media (max-width: 520px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
