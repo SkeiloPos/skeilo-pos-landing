@@ -74,6 +74,15 @@ export const DOC_FEATURES: DocFeature[] = [
     change: "Sabes quién vendió qué y el equipo trabaja sin confusiones.",
   },
   {
+    key: "cajas",
+    tag: "Cajas",
+    icon: "banknote",
+    title: "Abre con un fondo. Cierra con la caja cuadrada.",
+    what: "Abre y cierra turnos de caja, registra el efectivo que entra y sale, y cuenta billetes y monedas al cierre.",
+    why: "Sin un turno abierto y un conteo al final, nadie sabe si el efectivo del día es el que debería ser.",
+    change: "Ves cuánto efectivo debe haber en la caja y cada turno cerrado queda con su reporte.",
+  },
+  {
     key: "pagos",
     tag: "Pagos",
     icon: "credit-card",
