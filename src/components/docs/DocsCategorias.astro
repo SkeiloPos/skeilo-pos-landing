@@ -1,0 +1,13 @@
+---
+import type { DocFeature } from '../../data/docs';
+import { CATEGORIAS_CONCEPTS, CATEGORIAS_PHASES } from '../../data/docs-categorias';
+import DocsGuide from './DocsGuide.astro';
+
+interface Props {
+  feature: DocFeature;
+}
+
+const { feature } = Astro.props;
+---
+
+<DocsGuide {feature} concepts={CATEGORIAS_CONCEPTS} phases={CATEGORIAS_PHASES} />

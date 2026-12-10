@@ -4,8 +4,17 @@ import DocsIntro from '../../components/docs/DocsIntro.astro';
 import DocsQuickStart from '../../components/docs/DocsQuickStart.astro';
 import DocsFeature from '../../components/docs/DocsFeature.astro';
 import DocsUsuarios from '../../components/docs/DocsUsuarios.astro';
+import DocsCajas from '../../components/docs/DocsCajas.astro';
+import DocsCategorias from '../../components/docs/DocsCategorias.astro';
 import DocsPosCheckoutCocina from '../../components/docs/DocsPosCheckoutCocina.astro';
 import { DOC_FEATURES, DOC_SUBPAGES } from '../../data/docs';
+
+/** Módulos con página propia (flujo con capturas). El resto usa la tabla genérica de DocsFeature. */
+const featurePages: Partial<Record<string, typeof DocsFeature>> = {
+  usuarios: DocsUsuarios,
+  cajas: DocsCajas,
+  categorias: DocsCategorias,
+};
 
 export function getStaticPaths() {
   return [
@@ -27,6 +36,7 @@ export function getStaticPaths() {
 }
 
 const props = Astro.props;
+const FeaturePage = props.kind === 'feature' ? (featurePages[props.feature.key] ?? DocsFeature) : DocsFeature;
 const current =
   props.kind === 'intro'
     ? ''
@@ -55,7 +65,6 @@ const description =
 <DocsLayout title={`${title} — SkeiloPOS`} {description} {current} {badge}>
   {props.kind === 'intro' && <DocsIntro />}
   {props.kind === 'inicio' && <DocsQuickStart />}
-  {props.kind === 'feature' && props.feature.key === 'usuarios' && <DocsUsuarios feature={props.feature} />}
-  {props.kind === 'feature' && props.feature.key !== 'usuarios' && <DocsFeature feature={props.feature} />}
+  {props.kind === 'feature' && <FeaturePage feature={props.feature} />}
   {props.kind === 'subpage' && props.subpage.slug === 'pos/checkout-cocina' && <DocsPosCheckoutCocina />}
 </DocsLayout>
